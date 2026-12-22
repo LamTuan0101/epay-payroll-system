@@ -1,0 +1,17 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.log
+audit_log.jsonl
+appsettings.*.local.json
+appsettings.Development.json
+.local/
+TestResults/

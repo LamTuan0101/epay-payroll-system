@@ -1,0 +1,9 @@
+# Nhiệm vụ cho Codex trong VS Code
+
+Đọc README.md. Kiểm tra Git status, nhánh, URL remote (ẩn thông tin đăng nhập) và phiên bản PowerShell, Git, .NET. Giữ nguyên origin GitHub và mọi thay đổi của người dùng.
+
+1. Tìm EPay.sln trong thư mục hiện tại và thư mục Downloads/TÀI LIỆU THAM KHẢO-20261222/epay-payroll-system của người dùng. Nếu thiếu, hỏi đường dẫn. Không tạo project giả. Chạy scripts/check-epay.ps1 với -Source trỏ tới thư mục thật. Đối chiếu 7 project và kết quả UT01–UT03, TC01–TC16. Đọc kết quả thực tế kể cả khi mã thoát là 0.
+2. Nếu mã nguồn ở thư mục khác, giữ bản gốc. Đối chiếu trước khi chép EPay.sln, src, tests, docs và bitbucket-pipelines.yml vào bản clone. Bỏ qua .git, bin, obj, .vs, thông tin xác thực, chứng chỉ, dữ liệu nhân viên, bảng lương và log. Kiểm tra thủ công các file cấu hình. Không ghi đè file xung đột. GitHub này công khai, không tự đẩy mã nguồn lên origin.
+3. Chạy scripts/bitbucket-diagnose.ps1 trong Terminal tương tác. Người dùng tự nhập token qua lời nhắc bảo mật. Nếu Terminal không tương tác, cung cấp lệnh để người dùng chạy. Không thu thập token trong chat. Phân biệt 404 với bằng chứng kho chưa tồn tại. Chỉ dùng setup khi đã xác minh quyền và cần tạo mới. Nếu báo trùng nhưng không đọc được, dừng tạo và soạn báo cáo hỗ trợ đã ẩn thông tin nhạy cảm.
+4. Khi xác minh kho riêng tư đúng workspace và project, kiểm tra git ls-remote với URL clone Bitbucket. Thêm remote bitbucket nếu chưa có. Kiểm tra cả URL push. Chỉ đẩy main khi đã rà soát nội dung, build/test đạt và kho đích trống hoặc có lịch sử tương thích. Không force, không đổi upstream origin. Đối chiếu SHA sau push.
+5. Tạo develop từ main và các nhánh còn thiếu từ develop theo docs/git-workflow.md. Kiểm tra pipeline và báo cáo riêng kết quả local, CI, remote SHA và lỗi còn lại. Không xác nhận PASS khi chưa chạy.

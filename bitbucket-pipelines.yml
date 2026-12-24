@@ -1,0 +1,26 @@
+image: mcr.microsoft.com/dotnet/sdk:9.0
+
+definitions:
+  steps:
+    - step: &build_test
+        name: Build and test EPay (.NET 9)
+        caches:
+          - dotnetcore
+        script:
+          - test -f EPay.sln || { echo "BLOCKED: EPay.sln is not in this repository yet."; exit 1; }
+          - dotnet --info
+          - dotnet restore EPay.sln
+          - dotnet build EPay.sln --configuration Release --no-restore -p:EnableWindowsTargeting=true
+          - dotnet test EPay.sln --configuration Release --no-build -p:EnableWindowsTargeting=true --logger "trx;LogFileName=epay-tests.trx"
+        artifacts:
+          - "**/TestResults/*.trx"
+
+pipelines:
+  branches:
+    main:
+      - step: *build_test
+    develop:
+      - step: *build_test
+  pull-requests:
+    "**":
+      - step: *build_test
